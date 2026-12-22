@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uk">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>SmartHome OS</title>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <strong>⌂ SmartHome OS</strong>
+      <nav>
+        <button class="active" onclick="floorView(0)">Огляд</button
+        ><button onclick="panel('Кімнати')">Кімнати</button
+        ><button onclick="panel('Камери')">Камери</button
+        ><button onclick="panel('Енергія')">Енергія</button>
+      </nav>
+      <small>Львів · Демо · <span id="clock"></span></small>
+    </header>
+    <h1>Добрий вечір, Віталію</h1>
+    <main>
+      <aside id="leftPane"></aside>
+      <section>
+        <div id="view"></div>
+        <nav id="floors"></nav>
+      </section>
+      <aside id="rightPane"></aside>
+    </main>
+    <footer id="scenes"></footer>
+    <dialog id="modal">
+      <div class="row">
+        <b id="panelTitle"></b><button onclick="modal.close()">✕</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
