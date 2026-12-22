@@ -17,10 +17,11 @@
       <small>Львів · Демо · <span id="clock"></span></small>
     </header>
     <h1>Добрий вечір, Віталію</h1>
+    <div class="bar"><button onclick="theme()" id="themeBtn">☾ Тема</button><button onclick="settings()">Кімнати й пристрої</button><button onclick="monitor()">Home Assistant</button></div>
     <main>
       <aside id="leftPane"></aside>
       <section>
-        <div id="view"></div>
+        <div id="view"><canvas id="model" aria-label="Обертайте будинок, натискайте на вікна"></canvas><div id="tools"><button onclick="turn(-1)" aria-label="Ліворуч">↶</button><button onclick="turn(0)">Початковий ракурс</button><button onclick="turn(1)" aria-label="Праворуч">↷</button></div></div>
         <nav id="floors"></nav>
       </section>
       <aside id="rightPane"></aside>
@@ -32,6 +33,8 @@
       </div>
       <div id="content"></div>
     </dialog>
+    <script src="model.js"></script>
     <script src="app.js"></script>
+    <script src="devices.js"></script>
   </body>
 </html>

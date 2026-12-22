@@ -51,7 +51,7 @@ function toggle(name, value, action) {
   );
 }
 function light(i) {
-  return toggle(rooms[i], state.lights[i], "flip(" + i + ")");
+  return toggle(rooms[i].replaceAll("\x3c","\x26lt;"), state.lights[i], "flip(" + i + ")");
 }
 function flip(i) {
   state.lights[i] = +!state.lights[i];
@@ -96,18 +96,7 @@ function render() {
   leftPane.innerHTML = `<article onclick="panel('Клімат')"><b style="color:#126acb">♨ Клімат ›</b><h2>22,5 °C</h2>Вологість 48% ${chart("#238aff")}<small>Цільова · ${state.temp} °C</small></article>
 <article><b><button onclick="panel('Кімнати')" style="padding:4px 0">☀ Освітлення ›</button></b><h2>${state.lights.filter(Boolean).length} із 8</h2>${light(0) + light(4)}</article>`;
   rightPane.innerHTML = `<article onclick="panel('Енергія')"><b class="green">ϟ Енергія ›</b><h2>86%</h2>Споживання <strong>${power()}</strong>${chart("#12b865")}</article><article onclick="panel('Безпека')"><b>◈ Безпека ›</b><p class="green">${state.armed ? "● Під охороною" : "Охорону вимкнено"}</p><small>${state.locked ? "Двері зачинено" : "Двері відчинено"}</small><div class="camera" onclick="event.stopPropagation();panel('Камери')"></div></article>`;
-  view.innerHTML =
-    level === 0
-      ? `<div id="house" style="filter:brightness(${state.lights.some(Boolean) ? 1 : 0.52})"><button aria-label="Вітальня" style="left:42%;top:55%;${state.lights[0] ? "" : "background:#1238"}" onclick="flip(0)"></button><button aria-label="Камера" style="left:65.4%;top:39%" onclick="panel('Камери')"></button><button aria-label="Замок" style="left:82.5%;top:62%" onclick="panel('Безпека')"></button></div>`
-      : '<div id="plan">' +
-        rooms
-          .map((r, i) =>
-            Math.floor(i / 4) + 1 === level
-              ? `<button class="${state.lights[i] ? "lit" : ""}" onclick="flip(${i})">${r}<br>${state.lights[i] ? "☀ Увімкнено" : "Вимкнено"}</button>`
-              : "",
-          )
-          .join("") +
-        "</div>";
+  drawHome();
   floors.innerHTML = ["Весь дім", "1 поверх", "2 поверх"]
     .map(
       (r, i) =>
